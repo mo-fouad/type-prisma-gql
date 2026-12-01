@@ -4,6 +4,13 @@
 
 ## Setup
 
+> **Prisma version:** type-prisma-gql supports **Prisma 7** (tested with 7.10.1). Prisma 8 is not supported yet. While Prisma 8 is in release candidate, npm's `latest` tag for the `prisma` CLI points at the 8.0 RC, so pin Prisma 7 explicitly:
+>
+> ```bash
+> npm install @prisma/client@7
+> npm install -D prisma@7
+> ```
+
 In your `schema.prisma`, add the generator:
 
 ```prisma

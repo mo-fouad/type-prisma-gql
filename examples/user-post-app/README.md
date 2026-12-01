@@ -27,6 +27,15 @@ npm run dev
 
 Open Apollo Sandbox at **http://localhost:4000/graphql**
 
+The server listens on port 4000. Set `PORT` to use another one, e.g. `PORT=4090 npm run dev`.
+
+### Prisma 7 setup
+
+Prisma 7 no longer reads the database URL from `schema.prisma`. This example uses:
+
+- `prisma.config.ts` sets the URL for the CLI (`migrate`, `generate`). It defaults to `file:./prisma/dev.db` and can be overridden with `DATABASE_URL`.
+- `src/db.ts` creates the `PrismaClient` with the SQLite driver adapter (`@prisma/adapter-better-sqlite3`).
+
 ## Example queries
 
 ```graphql
@@ -83,10 +92,12 @@ mutation {
 
 ```
 src/
+├── db.ts       # PrismaClient with the SQLite adapter
 ├── types.ts      # @ObjectType and @InputType definitions
 ├── resolvers.ts  # @Resolver classes with @Query and @Mutation
 ├── server.ts     # Apollo Server + Express setup
 └── seed.ts       # Sample data
 prisma/
 └── schema.prisma # Prisma schema (SQLite)
+prisma.config.ts  # Database URL for the Prisma CLI
 ```

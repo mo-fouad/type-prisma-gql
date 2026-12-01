@@ -7,3 +7,4 @@ docs/.vitepress/cache
 
 # upstream libraries, downloaded by scripts/sync-reference.sh
 reference/
+coverage/
