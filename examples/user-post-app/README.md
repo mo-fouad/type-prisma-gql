@@ -15,7 +15,7 @@ A minimal GraphQL API with Users and Posts using `type-prisma-gql`, Prisma, and 
 # 1. Install dependencies
 npm install
 
-# 2. Create the database and run migrations
+# 2. Create the database, run migrations and generate the Prisma client + types
 npm run db:setup
 
 # 3. Seed with sample data

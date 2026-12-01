@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "ts-node-dev --respawn src/server.ts",
     "start": "ts-node src/server.ts",
-    "db:setup": "prisma migrate dev --name init",
+    "db:setup": "prisma migrate dev --name init && prisma generate",
     "db:seed": "ts-node src/seed.ts",
     "generate": "prisma generate"
   },

@@ -17,3 +17,27 @@ jobs:
           cache: npm
       - run: npm install
       - run: npm test
+
+  example:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/user-post-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run db:setup
+      - run: npm run db:seed
+      - run: npx tsc --noEmit
+      - name: Start server and run a query
+        run: |
+          PORT=4090 npm start > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null localhost:4090/graphql && break; sleep 1; done
+          out=$(curl -s localhost:4090/graphql -H 'content-type: application/json' \
+            -d '{"query":"{ publishedPosts { title author { name } } }"}')
+          echo "$out"
+          cat server.log
+          echo "$out" | grep -q '"Hello GraphQL"'

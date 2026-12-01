@@ -16,7 +16,7 @@ git clone https://github.com/mo-fouad/type-prisma-gql.git
 cd type-prisma-gql/examples/user-post-app
 
 npm install
-npm run db:setup   # creates SQLite DB and runs migrations
+npm run db:setup   # creates SQLite DB, runs migrations, generates Prisma client + types
 npm run db:seed    # adds sample users and posts
 npm run dev        # starts server at http://localhost:4000/graphql
 ```
