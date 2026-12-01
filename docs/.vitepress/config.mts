@@ -6,9 +6,6 @@ export default defineConfig({
   base: '/type-prisma-gql/',
   ignoreDeadLinks: [/^http:\/\/localhost/],
 
-  head: [
-    ['link', { rel: 'icon', href: '/type-prisma-gql/favicon.ico' }]
-  ],
 
   themeConfig: {
     logo: null,
