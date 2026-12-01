@@ -1,6 +1,4 @@
-import { PrismaClient } from '@prisma/client'
-
-const prisma = new PrismaClient()
+import { prisma } from './db'
 
 async function main() {
   const alice = await prisma.user.upsert({
@@ -15,14 +13,16 @@ async function main() {
     create: { email: 'bob@example.com', name: 'Bob' },
   })
 
-  await prisma.post.createMany({
-    data: [
-      { title: 'Hello GraphQL', content: 'My first post', published: true, authorId: alice.id },
-      { title: 'Draft post', content: 'Work in progress', published: false, authorId: alice.id },
-      { title: 'Prisma is great', content: 'Using Prisma 7', published: true, authorId: bob.id },
-    ],
-    skipDuplicates: true,
-  })
+  // SQLite does not support createMany({ skipDuplicates }), so only seed posts once.
+  if ((await prisma.post.count()) === 0) {
+    await prisma.post.createMany({
+      data: [
+        { title: 'Hello GraphQL', content: 'My first post', published: true, authorId: alice.id },
+        { title: 'Draft post', content: 'Work in progress', published: false, authorId: alice.id },
+        { title: 'Prisma is great', content: 'Using Prisma 7', published: true, authorId: bob.id },
+      ],
+    })
+  }
 
   console.log('Seed complete. Users: Alice, Bob. Posts: 3.')
 }

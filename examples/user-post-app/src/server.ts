@@ -2,11 +2,9 @@ import express from 'express'
 import cors from 'cors'
 import { ApolloServer } from '@apollo/server'
 import { expressMiddleware } from '@as-integrations/express5'
-import { PrismaClient } from '@prisma/client'
+import { prisma } from './db'
 import { buildSchema } from 'type-prisma-gql'
 import { UserResolver, PostResolver } from './resolvers'
-
-const prisma = new PrismaClient()
 
 async function main() {
   const schema = await buildSchema({
@@ -26,8 +24,9 @@ async function main() {
     })
   )
 
-  app.listen(4000, () => {
-    console.log('Server ready at http://localhost:4000/graphql')
+  const port = Number(process.env.PORT ?? 4000)
+  app.listen(port, () => {
+    console.log(`Server ready at http://localhost:${port}/graphql`)
   })
 }
 
